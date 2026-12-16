@@ -28,7 +28,9 @@ CREATE TABLE pedidos (
     id SERIAL PRIMARY KEY,
     cliente_id INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE,
     fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    estado VARCHAR(20) NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente', 'procesando', 'enviado', 'entregado', 'cancelado')),
+    estado VARCHAR(20) NOT NULL DEFAULT 'pendiente'
+        CHECK (estado IN ('pendiente', 'procesando', 'enviado',
+                          'entregado', 'cancelado')),
     total NUMERIC(10,2) NOT NULL DEFAULT 0
 );
 
@@ -62,11 +64,12 @@ INSERT INTO productos (nombre, descripcion, precio, stock) VALUES
 ('Disco Duro Externo 1TB', 'Disco duro portátil USB 3.0', 219.90, 18),
 ('Silla Ergonómica', 'Silla de oficina ajustable', 599.00, 10);
 
+-- El total de cada pedido es la suma de cantidad x precio_unitario de su detalle
 INSERT INTO pedidos (cliente_id, estado, total) VALUES
 (1, 'entregado', 2559.80),
-(2, 'procesando', 249.80),
+(2, 'procesando', 249.70),
 (3, 'pendiente', 699.00),
-(4, 'enviado', 538.90),
+(4, 'enviado', 599.60),
 (5, 'entregado', 189.90);
 
 INSERT INTO pedido_detalle (pedido_id, producto_id, cantidad, precio_unitario) VALUES
